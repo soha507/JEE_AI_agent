@@ -503,147 +503,132 @@ export default function App() {
   return (
     <div className="jee-root">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap');
 
         * { box-sizing: border-box; }
         html, body, #root { height: 100%; margin: 0; }
 
         .jee-root {
-          --bg: #0a0c10;
-          --card: #14171d;
-          --card-border: #232830;
-          --border: #262b34;
-          --text: #e7eaee;
-          --text-soft: #9aa3b1;
-          --text-faint: #5d6572;
-          --accent: #6c8eff;
-          --accent-strong: #8aa4ff;
-          --accent-bg: rgba(108, 142, 255, 0.12);
-          --danger: #ff6b6b;
-          --danger-bg: rgba(255, 107, 107, 0.12);
-          --green: #3ddc84;
-          --green-bg: rgba(61, 220, 132, 0.12);
-          --amber: #ffb454;
-          --amber-bg: rgba(255, 180, 84, 0.12);
-          --shadow: rgba(0, 0, 0, 0.55);
-          font-family: 'IBM Plex Sans', sans-serif;
+          --bg: #0f131c;
+          --card: #161b27;
+          --card-border: #252c3d;
+          --field: #0f131c;
+          --border: #2a3247;
+          --text: #eef1f7;
+          --text-soft: #aab4c8;
+          --text-faint: #8590a6;
+          --accent: #e9edf5;
+          --accent-strong: #ffffff;
+          --accent-bg: rgba(233, 237, 245, 0.08);
+          --danger: #ff7b72;
+          --danger-bg: rgba(255, 123, 114, 0.13);
+          --green: #4ade80;
+          --green-bg: rgba(74, 222, 128, 0.13);
+          --amber: #ffb84d;
+          --amber-bg: rgba(255, 184, 77, 0.13);
+          --display: 'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif;
+          --body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+          font-family: var(--body);
           color: var(--text);
-          background:
-            radial-gradient(ellipse 900px 500px at 50% -10%, rgba(108, 142, 255, 0.10), transparent),
-            radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 22px 22px,
-            var(--bg);
+          background: var(--bg);
           min-height: 100vh;
-          padding: 28px 20px 64px;
+          padding: 40px 20px 72px;
           position: relative;
+          -webkit-font-smoothing: antialiased;
         }
-        .jee-shell {
-          max-width: 780px;
-          margin: 0 auto;
-          position: relative;
-        }
+        .jee-root :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+        .jee-shell { max-width: 820px; margin: 0 auto; position: relative; }
 
-        .jee-eyebrow {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 11px;
-          letter-spacing: 0.12em;
-          color: var(--text-faint);
-          text-transform: uppercase;
-          margin-bottom: 6px;
-          padding-left: 4px;
-        }
+        /* Each subject keeps its own colour everywhere it appears */
+        [data-subject="Physics"] { --sub: #7aa2ff; --sub-bg: rgba(122, 162, 255, 0.14); }
+        [data-subject="Chemistry"] { --sub: #3fd8a6; --sub-bg: rgba(63, 216, 166, 0.13); }
+        [data-subject="Mathematics"] { --sub: #ffb84d; --sub-bg: rgba(255, 184, 77, 0.14); }
+
         .jee-title {
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 700;
-          font-size: 30px;
-          letter-spacing: -0.01em;
-          margin: 0 0 22px 4px;
+          font-family: var(--display);
+          font-weight: 800;
+          font-size: 44px;
+          line-height: 1.05;
+          letter-spacing: -0.025em;
+          margin: 0 0 12px;
+          max-width: 15em;
           color: var(--text);
         }
-        .jee-title span { color: var(--accent-strong); }
+        .jee-lede {
+          font-size: 17px;
+          line-height: 1.6;
+          color: var(--text-soft);
+          margin: 0 0 30px;
+          max-width: 36em;
+        }
 
         .jee-form {
           background: var(--card);
-          border-radius: 12px;
-          padding: 22px 22px 20px;
-          box-shadow: 0 1px 2px var(--shadow), 0 12px 32px -16px var(--shadow);
+          border-radius: 18px;
+          padding: 26px 26px 24px;
           border: 1px solid var(--card-border);
-          margin-bottom: 30px;
+          margin-bottom: 34px;
         }
-        .jee-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 14px;
-          margin-bottom: 14px;
-        }
-        .jee-field label {
+        .jee-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .jee-field label,
+        .jee-field-block label {
           display: block;
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 10.5px;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: var(--text-soft);
-          margin-bottom: 6px;
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--text);
+          margin-bottom: 9px;
         }
         .jee-field select,
         .jee-field input[type="number"] {
           width: 100%;
-          font-family: 'IBM Plex Sans', sans-serif;
-          font-size: 14.5px;
+          font-family: var(--body);
+          font-size: 16px;
           color: var(--text);
-          background: #0e1116;
+          background: var(--field);
           border: 1px solid var(--border);
-          border-radius: 7px;
-          padding: 9px 11px;
+          border-radius: 10px;
+          padding: 11px 13px;
           outline: none;
-          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+          transition: border-color 0.15s ease;
         }
         .jee-field select:focus,
-        .jee-field input[type="number"]:focus {
-          border-color: var(--accent);
-          box-shadow: 0 0 0 3px var(--accent-bg);
-        }
+        .jee-field input[type="number"]:focus { border-color: #ffffff; }
         .jee-field-full { grid-column: 1 / -1; }
+        .jee-field-block { margin-bottom: 20px; }
 
-        .jee-field-block { margin-bottom: 18px; }
-        .jee-field-block label {
-          display: block;
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 10.5px;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: var(--text-soft);
-          margin-bottom: 8px;
-        }
-        .jee-subject-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        /* Subjects: three large tiles */
+        .jee-subject-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .jee-chip {
-          font-family: 'IBM Plex Sans', sans-serif;
-          font-size: 13.5px;
-          font-weight: 500;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 3px;
+          min-width: 0;
+          text-align: left;
+          font-family: var(--body);
           color: var(--text-soft);
-          background: #0e1116;
+          background: var(--field);
           border: 1px solid var(--border);
-          border-radius: 20px;
-          padding: 8px 16px;
+          border-left: 5px solid var(--sub);
+          border-radius: 12px;
+          padding: 13px 14px;
           cursor: pointer;
-          transition: all 0.15s ease;
+          transition: background 0.15s ease, border-color 0.15s ease;
         }
-        .jee-chip:hover { border-color: var(--accent); color: var(--text); }
-        .jee-chip.active {
-          background: var(--accent-bg);
-          border-color: var(--accent);
-          color: var(--accent-strong);
-          font-weight: 600;
-        }
+        .jee-chip-name { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; color: var(--text); }
+        .jee-chip-meta { font-size: 13px; color: var(--text-faint); }
+        .jee-chip:hover { border-color: var(--sub); border-left-color: var(--sub); }
+        .jee-chip.active { background: var(--sub-bg); border-color: var(--sub); }
+        .jee-chip.active .jee-chip-meta { color: var(--text-soft); }
+        .jee-chip:not(.active) .jee-chip-name { color: var(--text-soft); }
 
         .jee-topic-panel {
           border: 1px solid var(--border);
-          border-radius: 9px;
-          margin-bottom: 14px;
+          border-left: 5px solid var(--sub);
+          border-radius: 12px;
+          margin-bottom: 12px;
           overflow: hidden;
-          background: #0e1116;
+          background: var(--field);
         }
         .jee-topic-panel-head {
           width: 100%;
@@ -653,308 +638,238 @@ export default function App() {
           background: transparent;
           border: none;
           color: var(--text);
-          font-family: 'IBM Plex Sans', sans-serif;
-          font-size: 13.5px;
-          font-weight: 600;
-          padding: 11px 14px;
+          font-family: var(--body);
+          font-size: 15px;
+          font-weight: 700;
+          padding: 13px 15px;
           cursor: pointer;
         }
-        .jee-topic-count {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 11px;
-          font-weight: 500;
-          color: var(--text-faint);
-        }
-        .jee-topic-body { padding: 0 14px 14px; }
-        .jee-topic-actions { display: flex; gap: 14px; margin-bottom: 8px; }
+        .jee-topic-count { font-size: 13px; font-weight: 400; color: var(--text-faint); }
+        .jee-topic-body { padding: 0 15px 15px; }
+        .jee-topic-actions { display: flex; gap: 16px; margin-bottom: 8px; }
         .jee-link-btn {
           background: transparent;
           border: none;
-          color: var(--accent);
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 11px;
+          color: var(--sub);
+          font-family: var(--body);
+          font-size: 14px;
+          font-weight: 700;
           cursor: pointer;
-          padding: 0;
+          padding: 2px 0;
         }
-        .jee-link-btn:hover { color: var(--accent-strong); text-decoration: underline; }
+        .jee-link-btn:hover { text-decoration: underline; }
         .jee-topic-list {
-          max-height: 190px;
+          max-height: 210px;
           overflow-y: auto;
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 4px 12px;
+          gap: 2px 14px;
           padding-right: 4px;
         }
         .jee-topic-item {
           display: flex;
           align-items: flex-start;
-          gap: 8px;
-          font-size: 13px;
+          gap: 9px;
+          font-size: 14.5px;
           color: var(--text-soft);
-          padding: 4px 2px;
+          padding: 5px 2px;
           cursor: pointer;
-          line-height: 1.35;
+          line-height: 1.4;
         }
         .jee-topic-item:hover { color: var(--text); }
-        .jee-topic-item input {
-          margin-top: 2px;
-          accent-color: var(--accent);
-          cursor: pointer;
-        }
+        .jee-topic-item input { margin-top: 3px; accent-color: var(--sub); cursor: pointer; width: 16px; height: 16px; flex: none; }
 
-        .jee-total-hint {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 12px;
-          color: var(--text-faint);
-        }
+        .jee-total-hint { font-size: 14px; color: var(--text-faint); }
 
-        .jee-section-header {
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 700;
-          font-size: 13px;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: var(--accent-strong);
-          padding: 4px 2px;
-          border-bottom: 1px solid var(--border);
-          margin: 6px 0 2px;
-        }
-        .jee-section { display: flex; flex-direction: column; gap: 18px; }
-
-        .jee-about {
-          margin-top: 56px;
-          padding-top: 28px;
-          border-top: 1px solid var(--border);
-          color: var(--text-soft);
-          font-size: 14px;
-          line-height: 1.7;
-        }
-        .jee-about h2 {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 17px;
-          font-weight: 700;
-          color: var(--text);
-          margin: 28px 0 8px;
-        }
-        .jee-about h2:first-child { margin-top: 0; }
-        .jee-about h3 {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 14px;
-          font-weight: 600;
-          color: var(--text);
-          margin: 16px 0 4px;
-        }
-        .jee-about p { margin: 0 0 8px; }
-        .jee-about ol, .jee-about ul { margin: 0 0 8px; padding-left: 22px; }
-        .jee-about li { margin-bottom: 4px; }
-        .jee-about-subject h3 { margin-top: 12px; color: var(--accent-strong); }
-
-        .jee-tabs {
-          display: flex;
-          gap: 6px;
-          overflow-x: auto;
-          border-bottom: 1px solid var(--border);
-          scroll-margin-top: 12px;
-        }
-        .jee-tab {
-          flex: 1 1 0;
-          min-width: 110px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 2px;
-          background: transparent;
-          border: none;
-          border-bottom: 2px solid transparent;
-          color: var(--text-soft);
-          font-family: 'IBM Plex Sans', sans-serif;
-          padding: 10px 12px 9px;
-          cursor: pointer;
-          transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-        }
-        .jee-tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
-        .jee-tab.active {
-          color: var(--accent-strong);
-          border-bottom-color: var(--accent);
-          background: var(--accent-bg);
-        }
-        .jee-tab-name { font-size: 14px; font-weight: 600; }
-        .jee-tab-meta {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 11px;
-          color: var(--text-faint);
-        }
-        .jee-tab.active .jee-tab-meta { color: var(--text-soft); }
-        .jee-tab-nav { display: flex; justify-content: space-between; align-items: center; }
-
-        .jee-generate-row {
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          gap: 12px;
-          margin-top: 18px;
-        }
+        .jee-generate-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
         .jee-error {
-          font-size: 12.5px;
-          color: #ffb3b3;
-          font-weight: 500;
+          font-size: 14px;
+          color: #ffc2bd;
           line-height: 1.5;
           word-break: break-word;
           background: var(--danger-bg);
-          border: 1px solid rgba(255, 107, 107, 0.25);
-          border-radius: 7px;
-          padding: 8px 10px;
-          margin-top: 12px;
+          border: 1px solid rgba(255, 123, 114, 0.3);
+          border-radius: 10px;
+          padding: 10px 12px;
+          margin-top: 14px;
         }
         .jee-generate-btn {
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 600;
-          font-size: 14.5px;
-          color: #0a0c10;
-          background: var(--accent);
+          font-family: var(--display);
+          font-weight: 800;
+          font-size: 17px;
+          color: #0f131c;
+          background: #eef1f7;
           border: none;
-          border-radius: 8px;
-          padding: 11px 20px;
+          border-radius: 12px;
+          padding: 14px 28px;
           cursor: pointer;
           white-space: nowrap;
-          transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+          transition: background 0.15s ease, transform 0.1s ease;
         }
-        .jee-generate-btn:hover:not(:disabled) {
-          background: var(--accent-strong);
-          box-shadow: 0 0 0 4px var(--accent-bg);
-        }
+        .jee-generate-btn:hover:not(:disabled) { background: #ffffff; }
         .jee-generate-btn:active:not(:disabled) { transform: scale(0.98); }
         .jee-generate-btn:disabled { opacity: 0.5; cursor: default; }
 
-        .jee-results { display: flex; flex-direction: column; gap: 18px; }
-
-        .jee-card {
-          background: var(--card);
-          border-radius: 12px;
-          padding: 20px 22px 18px;
-          box-shadow: 0 1px 2px var(--shadow), 0 12px 32px -18px var(--shadow);
-          border: 1px solid var(--card-border);
+        .jee-notice {
+          font-size: 14px;
+          color: var(--text-soft);
+          line-height: 1.5;
+          background: var(--accent-bg);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 10px 12px;
+          margin-top: 14px;
         }
-        .jee-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-        .jee-qnum { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: var(--text); }
+
+        /* Subject tabs, coloured per subject */
+        .jee-tabs { display: flex; gap: 10px; overflow-x: auto; scroll-margin-top: 12px; padding-bottom: 4px; }
+        .jee-tab {
+          flex: 1 1 0;
+          min-width: 120px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1px;
+          background: var(--card);
+          border: 1px solid var(--card-border);
+          border-top: 4px solid var(--sub);
+          border-radius: 12px;
+          color: var(--text-soft);
+          font-family: var(--body);
+          padding: 10px 14px 11px;
+          cursor: pointer;
+          transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .jee-tab:hover { border-color: var(--sub); }
+        .jee-tab.active { background: var(--sub-bg); border-color: var(--sub); }
+        .jee-tab-name { font-family: var(--display); font-size: 17px; font-weight: 800; color: var(--text); }
+        .jee-tab:not(.active) .jee-tab-name { color: var(--text-soft); }
+        .jee-tab-meta { font-size: 13px; color: var(--text-faint); }
+        .jee-tab.active .jee-tab-meta { color: var(--text-soft); }
+        .jee-tab-nav { display: flex; justify-content: space-between; align-items: center; }
+
+        .jee-results { display: flex; flex-direction: column; gap: 18px; }
+        .jee-section { display: flex; flex-direction: column; gap: 16px; }
+        .jee-section-header { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--sub); padding: 4px 2px; margin: 6px 0 2px; }
+
+        /* Question card: the card takes its subject's colour */
+        .jee-card {
+          --accent: var(--sub, #e9edf5);
+          --accent-strong: var(--sub, #ffffff);
+          --accent-bg: var(--sub-bg, rgba(233, 237, 245, 0.08));
+          background: var(--card);
+          border-radius: 16px;
+          padding: 22px 26px 20px;
+          border: 1px solid var(--card-border);
+          border-left: 5px solid var(--sub, var(--card-border));
+        }
+        .jee-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+        .jee-qnum { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.01em; color: var(--text); }
         .jee-tag {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 10px;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          padding: 3px 8px;
+          font-size: 13px;
+          padding: 2px 10px;
           border-radius: 20px;
-          font-weight: 600;
+          font-weight: 700;
         }
         .jee-tag-easy { background: var(--green-bg); color: var(--green); }
         .jee-tag-medium { background: var(--amber-bg); color: var(--amber); }
         .jee-tag-hard { background: var(--danger-bg); color: var(--danger); }
-        .jee-tag-pyq { background: var(--accent-bg); color: var(--accent-strong); text-transform: none; letter-spacing: 0.02em; }
-        .jee-tag-ai { background: rgba(255,255,255,0.06); color: var(--text-soft); }
-
-        .jee-source-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--text-faint); line-height: 1.5; }
-        .jee-notice {
-          font-size: 12.5px;
-          color: var(--text-soft);
-          line-height: 1.5;
-          background: var(--accent-bg);
-          border: 1px solid rgba(108, 142, 255, 0.25);
-          border-radius: 7px;
-          padding: 8px 10px;
-          margin-top: 12px;
-        }
-        .jee-card-foot { display: flex; justify-content: flex-start; margin-top: 6px; }
+        .jee-tag-pyq { background: var(--accent-bg); color: var(--accent-strong); }
+        .jee-tag-ai { background: rgba(255,255,255,0.07); color: var(--text-soft); }
+        .jee-source-hint { margin: 8px 0 0; font-size: 14px; color: var(--text-faint); line-height: 1.5; }
+        .jee-marks { margin-left: auto; font-size: 14px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+        .jee-card-foot { display: flex; justify-content: flex-start; margin-top: 8px; }
         .jee-clear-btn {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 11.5px;
+          font-family: var(--body);
+          font-size: 14px;
           color: var(--text-soft);
           background: transparent;
           border: 1px solid var(--border);
           border-radius: 20px;
-          padding: 5px 12px;
+          padding: 5px 14px;
           cursor: pointer;
-          transition: color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+          transition: color 0.15s ease, border-color 0.15s ease;
         }
         .jee-clear-btn:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); }
-        .jee-clear-btn:disabled { opacity: 0.35; cursor: default; }
-        .jee-marks { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-faint); }
+        .jee-clear-btn:disabled { opacity: 0.4; cursor: default; }
 
-        .jee-question-text { font-size: 15.5px; line-height: 1.6; margin: 4px 0 16px; color: var(--text); }
+        .jee-question-text { font-size: 18px; line-height: 1.65; margin: 4px 0 18px; color: var(--text); max-width: 46em; }
 
-        .jee-options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 8px; }
-        .jee-option { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 6px 4px; border-radius: 6px; }
-        .jee-option:hover { background: rgba(255,255,255,0.03); }
+        .jee-options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+        .jee-option {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          cursor: pointer;
+          padding: 9px 12px;
+          border: 1px solid transparent;
+          border-radius: 12px;
+          transition: background 0.12s ease, border-color 0.12s ease;
+        }
+        .jee-option:hover { background: rgba(255,255,255,0.04); }
+        .jee-option:has(.jee-bubble.filled) { background: var(--accent-bg); border-color: var(--accent); }
         .jee-option:hover .jee-bubble:not(.filled) { border-color: var(--accent); }
+        /* OMR-style bubble: it fills in when you choose it */
         .jee-bubble {
           flex: none;
-          width: 26px;
-          height: 26px;
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
-          border: 1.6px solid var(--text-faint);
+          border: 2px solid var(--text-faint);
           display: flex;
           align-items: center;
           justify-content: center;
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 12px;
-          font-weight: 600;
+          font-family: var(--display);
+          font-size: 14px;
+          font-weight: 800;
           color: var(--text-soft);
-          transition: all 0.12s ease;
+          transition: background 0.12s ease, border-color 0.12s ease;
         }
-        .jee-bubble.filled { background: var(--accent); border-color: var(--accent); color: #0a0c10; }
-        .jee-bubble.correct { background: var(--green); border-color: var(--green); color: #0a0c10; }
-        .jee-bubble.wrong { background: var(--danger); border-color: var(--danger); color: #0a0c10; }
-        .jee-option-text { font-size: 14.5px; color: var(--text); }
+        .jee-bubble.filled { background: var(--accent); border-color: var(--accent); color: #0f131c; }
+        .jee-bubble.correct { background: var(--green); border-color: var(--green); color: #0f131c; }
+        .jee-bubble.wrong { background: var(--danger); border-color: var(--danger); color: #0f131c; }
+        .jee-option-text { font-size: 17px; line-height: 1.45; color: var(--text); }
 
-        .jee-numeric-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-        .jee-numeric-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-soft); }
+        .jee-numeric-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .jee-numeric-label { font-size: 15px; font-weight: 700; color: var(--text-soft); }
         .jee-numeric-input {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 16px;
-          font-weight: 600;
+          font-family: var(--display);
+          font-size: 20px;
+          font-weight: 800;
+          font-variant-numeric: tabular-nums;
           color: var(--text);
-          background: #0e1116;
-          border: 1.6px solid var(--border);
-          border-radius: 7px;
-          padding: 8px 12px;
-          width: 120px;
+          background: var(--field);
+          border: 2px solid var(--border);
+          border-radius: 10px;
+          padding: 9px 14px;
+          width: 150px;
           outline: none;
         }
-        .jee-numeric-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+        .jee-numeric-input:focus { border-color: var(--accent); }
         .jee-numeric-input.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
         .jee-numeric-input.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
 
-        .jee-toolbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 10px;
-          margin-bottom: 4px;
-        }
-        .jee-attempted {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 12px;
-          color: var(--text-soft);
-        }
+        .jee-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+        .jee-attempted { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
         .jee-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
         .jee-secondary-btn {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 12px;
-          color: var(--text-soft);
+          font-family: var(--body);
+          font-size: 14.5px;
+          font-weight: 700;
+          color: var(--text);
           background: var(--card);
           border: 1px solid var(--border);
           border-radius: 20px;
-          padding: 8px 14px;
+          padding: 9px 16px;
           cursor: pointer;
-          transition: border-color 0.15s ease, color 0.15s ease;
+          transition: border-color 0.15s ease;
         }
-        .jee-secondary-btn:hover { border-color: var(--accent); color: var(--text); }
+        .jee-secondary-btn:hover { border-color: #ffffff; }
 
         .jee-score-panel {
           background: var(--card);
-          border-radius: 12px;
-          padding: 16px 22px;
-          box-shadow: 0 1px 2px var(--shadow), 0 12px 32px -18px var(--shadow);
+          border-radius: 16px;
+          padding: 18px 26px;
           border: 1px solid var(--card-border);
           display: flex;
           align-items: center;
@@ -962,73 +877,91 @@ export default function App() {
           flex-wrap: wrap;
           gap: 10px;
         }
-        .jee-score-main {
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 700;
-        }
-        .jee-score-num { font-size: 26px; color: var(--green); }
-        .jee-score-den { font-size: 14px; color: var(--text-soft); margin-left: 4px; }
-        .jee-score-marks {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 12.5px;
-          color: var(--text-soft);
-        }
+        .jee-score-main { font-family: var(--display); font-weight: 800; }
+        .jee-score-num { font-size: 40px; color: var(--green); letter-spacing: -0.02em; }
+        .jee-score-den { font-size: 16px; color: var(--text-soft); margin-left: 6px; font-family: var(--body); font-weight: 400; }
+        .jee-score-marks { font-size: 15px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
         .jee-score-marks span { color: var(--text-faint); }
 
-        .jee-result-tag {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 10px;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          padding: 3px 8px;
-          border-radius: 20px;
-          font-weight: 600;
-        }
+        .jee-result-tag { font-size: 13px; padding: 2px 10px; border-radius: 20px; font-weight: 700; }
         .jee-result-correct { background: var(--green-bg); color: var(--green); }
         .jee-result-wrong { background: var(--danger-bg); color: var(--danger); }
 
         .jee-submit-test-btn {
-          font-family: 'Space Grotesk', sans-serif;
-          font-weight: 600;
-          font-size: 15px;
-          color: #0a0c10;
+          font-family: var(--display);
+          font-weight: 800;
+          font-size: 18px;
+          color: #0f131c;
           background: var(--danger);
           border: none;
-          border-radius: 9px;
-          padding: 14px 20px;
+          border-radius: 14px;
+          padding: 16px 20px;
           cursor: pointer;
           margin-top: 4px;
-          transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+          transition: background 0.15s ease, transform 0.1s ease;
         }
-        .jee-submit-test-btn:hover { background: #ff8080; box-shadow: 0 0 0 4px var(--danger-bg); }
+        .jee-submit-test-btn:hover { background: #ff918a; }
         .jee-submit-test-btn:active { transform: scale(0.99); }
 
         .jee-answer-panel {
-          margin-top: 14px;
-          padding: 12px 14px;
-          border-radius: 8px;
+          margin-top: 16px;
+          padding: 14px 16px;
+          border-radius: 10px;
           background: var(--accent-bg);
-          border-left: 3px solid var(--accent);
+          border-left: 4px solid var(--accent);
         }
-        .jee-answer-line { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13.5px; color: var(--accent-strong); margin-bottom: 4px; }
-        .jee-explanation { font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
+        .jee-answer-line { font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+        .jee-explanation { font-size: 16px; line-height: 1.6; color: var(--text-soft); }
 
-        .jee-loading { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--text-soft); text-align: center; padding: 30px 0; }
-        .jee-empty { font-size: 13.5px; color: var(--text-faint); text-align: center; padding: 20px 0 0; }
+        .jee-loading { font-size: 16px; color: var(--text-soft); text-align: center; padding: 34px 0; }
+        .jee-empty { font-size: 15px; color: var(--text-faint); text-align: left; padding: 4px 0 0; }
 
-        @media (max-width: 560px) {
+        .jee-about {
+          margin-top: 64px;
+          padding-top: 32px;
+          border-top: 1px solid var(--border);
+          color: var(--text-soft);
+          font-size: 16px;
+          line-height: 1.7;
+          max-width: 44em;
+        }
+        .jee-about h2 { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); margin: 34px 0 10px; }
+        .jee-about h2:first-child { margin-top: 0; }
+        .jee-about h3 { font-family: var(--display); font-size: 17px; font-weight: 800; color: var(--text); margin: 20px 0 4px; }
+        .jee-about p { margin: 0 0 10px; }
+        .jee-about ol, .jee-about ul { margin: 0 0 10px; padding-left: 22px; }
+        .jee-about li { margin-bottom: 5px; }
+        .jee-about a { color: var(--text); text-decoration-color: var(--text-faint); text-underline-offset: 3px; }
+        .jee-about a:hover { text-decoration-color: var(--text); }
+        .jee-about-subject h3 { margin-top: 14px; color: var(--sub); }
+
+        @media (max-width: 640px) {
+          .jee-root { padding: 28px 16px 56px; }
+          .jee-title { font-size: 32px; }
+          .jee-lede { font-size: 16px; }
+          .jee-form { padding: 20px 16px 18px; }
           .jee-row { grid-template-columns: 1fr; }
-          .jee-title { font-size: 24px; }
+          .jee-topic-list { grid-template-columns: 1fr; }
+          .jee-subject-chips { gap: 8px; }
+          .jee-chip { padding: 10px 8px 10px 10px; border-left-width: 4px; }
+          .jee-chip-name { font-size: 13.5px; letter-spacing: -0.02em; }
+          .jee-chip-meta { font-size: 12px; }
+          .jee-card { padding: 18px 16px 16px; }
+          .jee-question-text { font-size: 17px; }
+          .jee-generate-row { justify-content: stretch; }
+          .jee-generate-btn { width: 100%; }
         }
-      
+        @media (prefers-reduced-motion: reduce) {
+          .jee-root * { transition: none !important; }
+        }
 `}</style>
 
       <div className="jee-shell">
-        <div className="jee-eyebrow">
-          <span>JEE Main · Practice Paper Generator</span>
-          <span>Session 2026</span>
-        </div>
-        <h1 className="jee-title">JEE AI Agent: set your <span>own</span> paper</h1>
+        <h1 className="jee-title">JEE Main free chapter-wise mock test</h1>
+        <p className="jee-lede">
+          Pick the chapters you want to revise, choose a difficulty, and sit a paper marked +4 for a
+          right answer and −1 for a wrong one.
+        </p>
 
         <div className="jee-form">
           <div className="jee-field-block">
@@ -1038,10 +971,17 @@ export default function App() {
                 <button
                   type="button"
                   key={s}
+                  data-subject={s}
+                  aria-pressed={selectedSubjects.includes(s)}
                   className={"jee-chip" + (selectedSubjects.includes(s) ? " active" : "")}
                   onClick={() => toggleSubject(s)}
                 >
-                  {s}
+                  <span className="jee-chip-name">{s}</span>
+                  <span className="jee-chip-meta">
+                    {selectedSubjects.includes(s)
+                      ? `${(selectedTopics[s] || []).length} of ${SUBJECT_TOPICS[s].length} chapters`
+                      : `${SUBJECT_TOPICS[s].length} chapters`}
+                  </span>
                 </button>
               ))}
             </div>
@@ -1052,13 +992,13 @@ export default function App() {
             const allTopics = SUBJECT_TOPICS[subj];
             const isOpen = openTopicPanel === subj;
             return (
-              <div className="jee-topic-panel" key={subj}>
+              <div className="jee-topic-panel" data-subject={subj} key={subj}>
                 <button
                   type="button"
                   className="jee-topic-panel-head"
                   onClick={() => setOpenTopicPanel(isOpen ? null : subj)}
                 >
-                  <span>{subj} topics</span>
+                  <span>{subj} chapters</span>
                   <span className="jee-topic-count">
                     {topics.length} / {allTopics.length} selected {isOpen ? "▲" : "▼"}
                   </span>
@@ -1114,7 +1054,7 @@ export default function App() {
                 : ""}
             </span>
             <button className="jee-generate-btn" onClick={handleGenerate} disabled={loading}>
-              {loading ? "Setting paper…" : "Generate Exam →"}
+              {loading ? "Setting the paper…" : "Generate exam"}
             </button>
           </div>
           {error && <div className="jee-error">{error}</div>}
@@ -1125,7 +1065,7 @@ export default function App() {
           {loading && <div className="jee-loading">Drawing up questions from past JEE Main patterns…</div>}
 
           {!loading && questions.length === 0 && (
-            <div className="jee-empty">Choose subjects and topics, then generate your first paper.</div>
+            <div className="jee-empty">Choose your subjects and chapters, then generate your first paper.</div>
           )}
 
           {!loading && questions.length > 0 && (
@@ -1167,6 +1107,7 @@ export default function App() {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    data-subject={sec.subject}
                     className={"jee-tab" + (isActive ? " active" : "")}
                     onClick={() => switchTab(sec.subject)}
                   >
@@ -1196,7 +1137,7 @@ export default function App() {
                   const correct = submitted ? isCorrect(q) : null;
 
                   return (
-                    <div className="jee-card" key={q.id}>
+                    <div className="jee-card" data-subject={q.subject} key={q.id}>
                       <div className="jee-card-head">
                         <span className="jee-qnum">Q{qNum}</span>
                         <span className={`jee-tag ${tagClass}`}>{q.difficultyTag || "Medium"}</span>
@@ -1307,9 +1248,9 @@ export default function App() {
         </div>
 
         <section className="jee-about" aria-labelledby="about-title">
-          <h2 id="about-title">What is JEE AI Agent?</h2>
+          <h2 id="about-title">What is this JEE Main mock test?</h2>
           <p>
-            JEE AI Agent is a free JEE Main practice question generator. Choose Physics,
+            This is a free chapter-wise JEE Main mock test and practice question generator. Choose Physics,
             Chemistry or Mathematics, pick the topics you want to revise, set a difficulty,
             and it writes a fresh practice paper in the style of JEE Main, with both
             multiple-choice and numerical-answer questions.
@@ -1334,14 +1275,14 @@ export default function App() {
 
           <h2>JEE Main topics you can practise</h2>
           {SUBJECTS.map((subj) => (
-            <div key={subj} className="jee-about-subject">
+            <div key={subj} data-subject={subj} className="jee-about-subject">
               <h3>{subj}</h3>
               <p>{SUBJECT_TOPICS[subj].join(" \u00b7 ")}</p>
             </div>
           ))}
 
           <h2>Frequently asked questions</h2>
-          <h3>Is JEE AI Agent free?</h3>
+          <h3>Is this JEE Main mock test free?</h3>
           <p>Yes. You can generate and attempt practice papers without paying or creating an account.</p>
           <h3>Are these the real previous year JEE Main questions?</h3>
           <p>
