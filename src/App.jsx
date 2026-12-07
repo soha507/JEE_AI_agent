@@ -916,6 +916,26 @@ export default function App() {
         .jee-loading { font-size: 16px; color: var(--text-soft); text-align: center; padding: 34px 0; }
         .jee-empty { font-size: 15px; color: var(--text-faint); text-align: left; padding: 4px 0 0; }
 
+        .jee-chapters { margin-top: 56px; }
+        .jee-chapters h2 { font-family: var(--display); font-size: 28px; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 8px; color: var(--text); }
+        .jee-chapters-lede { font-size: 16px; line-height: 1.6; color: var(--text-soft); margin: 0 0 22px; max-width: 36em; }
+        .jee-chapter-group { margin-bottom: 22px; padding-left: 16px; border-left: 5px solid var(--sub); }
+        .jee-chapter-group h3 { font-family: var(--display); font-size: 20px; font-weight: 800; color: var(--text); margin: 0 0 10px; }
+        .jee-chapter-group h3 span { font-family: var(--body); font-size: 14px; font-weight: 400; color: var(--text-faint); margin-left: 8px; }
+        .jee-chapter-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .jee-chapter-link {
+          font-size: 15px;
+          color: var(--text);
+          text-decoration: none;
+          background: var(--card);
+          border: 1px solid var(--card-border);
+          border-radius: 10px;
+          padding: 8px 13px;
+          transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .jee-chapter-link:hover { background: var(--sub-bg); border-color: var(--sub); }
+        .jee-chapters-all { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--text); text-underline-offset: 3px; }
+
         .jee-about {
           margin-top: 64px;
           padding-top: 32px;
@@ -1247,6 +1267,24 @@ export default function App() {
           )}
         </div>
 
+        <section className="jee-chapters" aria-labelledby="chapters-title">
+          <h2 id="chapters-title">Practise one chapter at a time</h2>
+          <p className="jee-chapters-lede">
+            Open a chapter for key points, sample questions with solutions, and a ready-made practice paper.
+          </p>
+          {SUBJECTS.map((subj) => (
+            <div className="jee-chapter-group" data-subject={subj} key={subj}>
+              <h3>{subj} <span>{SUBJECT_TOPICS[subj].length} chapters</span></h3>
+              <div className="jee-chapter-links">
+                {SUBJECT_TOPICS[subj].map((t) => (
+                  <a className="jee-chapter-link" href={`/jee-main/${chapterSlug(subj, t)}/`} key={t}>{t}</a>
+                ))}
+              </div>
+            </div>
+          ))}
+          <a className="jee-chapters-all" href="/jee-main/">See all chapters on one page</a>
+        </section>
+
         <section className="jee-about" aria-labelledby="about-title">
           <h2 id="about-title">What is this JEE Main mock test?</h2>
           <p>
@@ -1301,15 +1339,6 @@ export default function App() {
           </p>
           <h3>Can I save the paper?</h3>
           <p>Yes. Use the Download Question Paper button to get a PDF with the answer key on the last pages.</p>
-          <h3>Browse chapter-wise practice questions</h3>
-          <p>
-            <a href="/jee-main/">See all JEE Main chapters</a>, or jump to one:{" "}
-            {SUBJECTS.flatMap((subj) => SUBJECT_TOPICS[subj].map((t) => (
-              <span key={subj + t}>
-                <a href={`/jee-main/${chapterSlug(subj, t)}/`}>{t}</a>{" · "}
-              </span>
-            )))}
-          </p>
         </section>
       </div>
     </div>
